@@ -1,0 +1,33 @@
+RACF Access Permission Checker for Mainframe Files
+
+Introduction:
+The Access Permission Checker is a tool designed to help Mainframe users verify their access permissions for a list of files during rehosting or re-engineering processes. Instead of manually checking access for each dataset, this tool simplifies the process by automating the verification.
+
+Problem Statement:
+In the Mainframe environment, users often need to validate their access permissions for a considerable number of files, usually exceeding 10,000 unique files. The traditional approach of individually checking access for each dataset is time-consuming and inefficient.
+
+Solution:
+The Access Permission Checker offers two options to address this challenge effectively:
+
+Option A: REXX Tool
+Users can use the provided REXX tool to check the availability of access permissions, specifically for read or alter operations. This option simplifies the validation process by automating access checks for the entire list of files.
+
+Option B: RACF Dataset Profiles Comparison
+Alternatively, users can provide the RACF downloads containing the access permissions. The Access Permission Checker will then utilize a VBA script or any scripting language to match the dataset names against the RACF dataset profiles. This comparison will determine the access rights for the specified list of files.
+
+Benefits:
+1. Time-saving: The tool eliminates the need for manual verification, saving valuable time for users dealing with a large number of files.
+2. Efficiency: Users can quickly identify their access rights for multiple datasets with a single tool execution.
+3. Accuracy: The automated process reduces the risk of human errors associated with manual checks.
+4. User-friendly: The tool's straightforward interface allows users to perform access checks without advanced technical knowledge.
+
+Usage Instructions Option A:
+1. Input: Provide a list of datasets for which access permission needs verification.
+2. Execution: Run the tool to initiate the access permission checks.
+3. Results: Receive a comprehensive report detailing access rights for each dataset, indicating whether read or alter permissions are granted.
+
+System Requirements:
+- Mainframe credentials with appropriate permissions to access the datasets.
+- Compatible with various Mainframe environments.
+
+Note: The Access Permission Checker does not modify any permissions; it solely provides information about existing access rights.

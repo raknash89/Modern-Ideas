@@ -1,0 +1,78 @@
+/*****  TO CHECK THE ACCESS FOR INDIVIGUAL FOR USER        *****/               
+PARSE ARG inp outp                                                              
+say 'Input is : ' inp                                                           
+say 'Output is : ' space(outp,0)                                                
+start_process:                                                                  
+  call initial_process                                                          
+  call process_file                                                             
+  call write_file                                                               
+exit                                                                            
+initial_process:                                                                
+  err_mig = 0                                                                   
+  if outp  = '' then do                                                         
+        say 'OUTPUT is missing'                                                 
+        exit                                                                    
+  end                                                                           
+  if inp  = '' then do                                                          
+     /* call get_input_file */                                                  
+     say 'INPUT is missing'                                                     
+  end                                                                           
+  else do                                                                       
+     inputfile = inp                                                            
+     outfile = space(outp,0)                                                    
+     call read_input                                                            
+  end                                                                           
+return                                                                          
+/***   Read the input file     ****/                                            
+read_input:                                                                     
+   "ALLOC DD(INP1) DA('"inputfile"') SHR REUS"                                  
+   "EXECIO * DISKR INP1 (STEM  IN1. FINIS"                                      
+return                                                                          
+/***   process the dataset     ****/                                            
+process_file:                                                                   
+                                                                                
+  do i=1  to IN1.0                                                              
+    y = OUTTRAP("lst.")                                                         
+    filename = ''                                                               
+    prof = ''                                                                   
+    status = ''                                                                 
+    parse  value IN1.i with  filename extra                                     
+                                                                                
+    Address TSO "LISTDSD DA('"filename"') GENERIC"                              
+                                                                                
+    parse value lst.1 with d1 d2 d3 d4 d5 d6                                    
+    if (d1 = 'INFORMATION') then do                                             
+       /*status = 'INFORMATION AVAIL FOR DATASET' */                            
+       prof = d4                                                                
+    end                                                                         
+    if (d1 = 'NOT') & (d2 = 'AUTHORIZED') then do                               
+       status = 'NOT AUTHORIZED TO LIST'                                        
+       prof = d5                                                                
+    end                                                                         
+    if (d1 = 'NO') & (D2 = 'RACF') then do                                      
+       status = 'NO RACF DESCRIPTION FOUND'                                     
+       prof = d4                                                                
+    end                                                                         
+    if (prof = '') then do                                                      
+       status = 1st.1                                                           
+    end                                                                         
+                                                                                
+    say filename status prof                                                    
+    outstem.i = filename || ",'" || status || "'," || prof                      
+    /*                                                                          
+    do while lst.1 <> ''                                                        
+      parse var lst.1 str  lst.1                                                
+      say  str                                                                  
+      leave                                                                     
+    end                                                                         
+    */                                                                          
+    y = OUTTRAP("OFF")                                                          
+  end                                                                           
+return                                                                          
+/***   process the dataset     ****/                                            
+write_file:                                                                     
+  "alloc mod file(output) dataset('"outfile"'),                                 
+  RECFM(F,B) LRECL(200) BLKSIZE(2000) SPACE(500,300) CYL"                       
+  "execio * diskw output  (stem  "outstem. " finis"                             
+  "free file(output)"                                                           
+return                                                                          

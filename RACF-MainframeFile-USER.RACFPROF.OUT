@@ -1,0 +1,6 @@
+PRD.IT.FLAT.FB,'AUTHORIZED',PRD.IT.*                                                                                                                                                            
+PRD.IT.FLAT.VB,'AUTHORIZED',PRD.IT.*
+PRD.PS.BKP.GDG,'NOT AUTHORIZED TO LIST',PRD.PS.B%P*
+IMS.DB1,'NO RACF DESCRIPTION FOUND'
+PRD.ACC0$1.MSTR.VSAM,'AUTHORIZED',PRD.ACC%$*
+PRD.AXX.MSTR.CPY.TAPE,'NOT AUTHORIZED TO LIST',PRD.A*
